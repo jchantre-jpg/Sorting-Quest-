@@ -49,6 +49,8 @@ Si usas [nvm](https://github.com/nvm-sh/nvm): en la carpeta del proyecto ejecuta
 | `npm test` | Ejecuta las pruebas unitarias (algoritmos de ordenamiento). |
 | `npm run test:watch` | Pruebas en modo observación durante el desarrollo. |
 
+**Compilación / build detallado (una hoja):** ver [COMPILACION.md](COMPILACION.md).
+
 ---
 
 ## Estructura del código
