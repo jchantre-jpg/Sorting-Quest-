@@ -1,4 +1,4 @@
-# Procedimiento de compilación — Sorting Quest (una hoja)
+# Procedimiento de compilación — Sorting Quest
 
 **Objetivo:** obtener una carpeta `dist/` lista para publicar (hosting estático) o verificar que el proyecto compila sin errores.
 
