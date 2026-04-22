@@ -1,0 +1,12 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Regla general: permite leer y escribir en cualquier colección
+    // hasta la fecha indicada (modo desarrollo / pruebas).
+    match /{document=**} {
+      allow read, write: if
+        request.time < timestamp.date(2026, 3, 21);
+    }
+  }
+}

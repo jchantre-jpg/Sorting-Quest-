@@ -1,0 +1,1475 @@
+/* Estilos globales del juego (paneles, animaciones, modo docente). */
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(30, 41, 59, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Button styles */
+.btn-primary {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(59, 130, 246, 0.4);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(239, 68, 68, 0.4);
+}
+
+/* Form styles */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 1rem;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Larger number input arrows */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  width: 18px;
+  height: 18px;
+  transform: scale(1.4);
+}
+
+/* Game specific styles */
+.game-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(15, 23, 42, 0.95);
+  z-index: 10;
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid #475569;
+}
+
+.game-algorithm-title {
+  color: #fef3c7;
+  font-size: 2.2rem;
+  font-weight: bold;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-shadow: 
+    0 0 10px rgba(254, 243, 199, 0.5),
+    0 0 20px rgba(254, 243, 199, 0.3),
+    0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Teacher panel styles */
+.teacher-option-btn {
+  background: rgba(15, 23, 42, 0.8);
+  border: 2px solid rgba(167, 139, 250, 0.3);
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  color: #e2e8f0;
+}
+
+.teacher-option-btn:hover {
+  transform: translateY(-5px);
+  border-color: #a78bfa;
+  box-shadow: 0 10px 30px rgba(167, 139, 250, 0.3);
+}
+
+.user-card {
+  background: rgba(15, 23, 42, 0.8);
+  border: 2px solid rgba(96, 165, 250, 0.3);
+  border-radius: 12px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.user-card:hover {
+  transform: translateY(-3px);
+  border-color: #60a5fa;
+  box-shadow: 0 5px 20px rgba(96, 165, 250, 0.3);
+}
+
+/* Loading bar */
+.loading-bar {
+  width: 0%;
+  height: 8px;
+  background: linear-gradient(90deg, #60a5fa, #a78bfa);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+}
+
+/* Metrics grid */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.metric-card {
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.metric-value {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #60a5fa;
+  margin: 0.5rem 0;
+}
+
+.metric-desc {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+}
+
+/* Charts container */
+.charts-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.chart-wrapper {
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+/* Visualization sections */
+.visualization-section {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: rgba(15, 23, 42, 0.5);
+  border-radius: 8px;
+}
+
+.interpretation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.interpretation-card {
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.interpretation-text {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.6;
+}
+
+/* Flow summary */
+.flow-summary {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: rgba(15, 23, 42, 0.5);
+  border-radius: 8px;
+}
+
+.flow-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.flow-bar-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.flow-label {
+  min-width: 150px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.flow-bar {
+  flex: 1;
+  height: 30px;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.flow-percentage {
+  min-width: 60px;
+  text-align: right;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: bold;
+}
+
+/* User tabs */
+.user-tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.user-tab {
+  padding: 0.75rem 1.5rem;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s;
+}
+
+.user-tab.active {
+  color: #3b82f6;
+  border-bottom-color: #3b82f6;
+}
+
+.user-tab:hover {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Details grid */
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.details-section {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: rgba(15, 23, 42, 0.5);
+  border-radius: 8px;
+}
+
+.details-section h3 {
+  color: #60a5fa;
+  margin-bottom: 1rem;
+}
+
+/* Import preview */
+.import-preview-container {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: rgba(15, 23, 42, 0.5);
+  border-radius: 8px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.preview-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.preview-stats {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+}
+
+/* Test question styles */
+.test-question {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: rgba(15, 23, 42, 0.5);
+  border-radius: 8px;
+}
+
+.test-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.test-option {
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: 2px solid transparent;
+}
+
+.test-option:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #3b82f6;
+}
+
+.test-option input[type="radio"] {
+  margin-right: 0.75rem;
+}
+
+/* IMI scale */
+.imis-scale {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.imis-scale label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.imis-scale input[type="number"] {
+  width: 80px;
+  padding: 0.5rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+/* Results section */
+.results-section {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: rgba(15, 23, 42, 0.5);
+  border-radius: 8px;
+}
+
+.results-section h3 {
+  color: #60a5fa;
+  margin-bottom: 1rem;
+}
+
+.results-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+/* Scrollbar hiding */
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Scrollbar estilo Sorting Quest */
+.app-panel::-webkit-scrollbar,
+.app-screen-bg *::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.app-panel::-webkit-scrollbar-track,
+.app-screen-bg *::-webkit-scrollbar-track {
+  background: rgba(30, 27, 75, 0.5);
+  border-radius: 4px;
+}
+
+.app-panel::-webkit-scrollbar-thumb,
+.app-screen-bg *::-webkit-scrollbar-thumb {
+  background: rgba(167, 139, 250, 0.5);
+  border-radius: 4px;
+}
+
+.app-panel::-webkit-scrollbar-thumb:hover,
+.app-screen-bg *::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 139, 250, 0.8);
+}
+
+/* ----------------------------- */
+/* Nivel 1: Burbujas flotantes   */
+/* ----------------------------- */
+
+.bubble-level-bg {
+  position: relative;
+  min-height: 100vh;
+  background: radial-gradient(circle at 10% 0%, #38bdf8 0%, #0f172a 55%, #020617 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+.bubble-level-bg::before,
+.bubble-level-bg::after {
+  content: "";
+  position: absolute;
+  border-radius: 9999px;
+  opacity: 0.3;
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.bubble-level-bg::before {
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.9), transparent 60%);
+  top: -120px;
+  left: -80px;
+}
+
+.bubble-level-bg::after {
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(129, 140, 248, 0.9), transparent 60%);
+  bottom: -160px;
+  right: -60px;
+}
+
+@keyframes bubbleFloat {
+  0% {
+    transform: translateY(40px) translateX(0);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateY(-40px) translateX(10px);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(40px) translateX(0);
+    opacity: 0.2;
+  }
+}
+
+.bubble-level-decor {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  box-shadow:
+    0 0 20px rgba(56, 189, 248, 0.4),
+    inset 0 0 15px rgba(15, 23, 42, 0.8);
+  background: radial-gradient(circle at 30% 20%, rgba(248, 250, 252, 0.9), rgba(56, 189, 248, 0.7) 40%, rgba(15, 23, 42, 0.9) 80%);
+  animation: bubbleFloat 12s ease-in-out infinite;
+}
+
+.bubble-level-decor--small {
+  width: 80px;
+  height: 80px;
+}
+
+.bubble-level-decor--medium {
+  width: 130px;
+  height: 130px;
+}
+
+.bubble-level-decor--large {
+  width: 180px;
+  height: 180px;
+}
+
+.bubble-level-floor {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -40px;
+  height: 180px;
+  background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.4), transparent 60%);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.bubble-level-banner {
+  display: inline-block;
+  padding: 0.6rem 2rem;
+  background: linear-gradient(180deg, #67e8f9 0%, #22d3ee 30%, #0891b2 70%, #0e7490 100%);
+  border: 2px solid #0e7490;
+  border-radius: 4px;
+  box-shadow:
+    0 4px 0 #155e75,
+    inset 0 1px 0 rgba(255,255,255,0.5);
+  color: #083344;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.4);
+}
+
+/* ----------------------------- */
+/* Nivel 2: Cartas en la mano   */
+/* ----------------------------- */
+
+.cards-level-bg {
+  position: relative;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% 30%, #4c1d95 0%, #2e1065 35%, #1e1b4b 60%, #0f0a1e 100%);
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+.cards-level-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 20%, rgba(168, 85, 247, 0.25), transparent 50%);
+  pointer-events: none;
+}
+
+.cards-level-arcane {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(192, 132, 252, 0.4), transparent 70%);
+  box-shadow: 0 0 60px rgba(168, 85, 247, 0.5);
+  pointer-events: none;
+}
+
+@keyframes cardsParticle {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-20px) translateX(8px);
+    opacity: 0.8;
+  }
+}
+
+.cards-level-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(251, 207, 232, 0.8);
+  box-shadow: 0 0 10px rgba(251, 207, 232, 0.6);
+  animation: cardsParticle 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.cards-level-banner {
+  display: inline-block;
+  padding: 0.6rem 2rem;
+  background: linear-gradient(180deg, #fef3c7 0%, #fde68a 30%, #f59e0b 70%, #d97706 100%);
+  border: 2px solid #b45309;
+  border-radius: 4px;
+  box-shadow:
+    0 4px 0 #92400e,
+    inset 0 1px 0 rgba(255,255,255,0.5);
+  color: #1c1917;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.4);
+}
+
+/* Cartas: fondo púrpura brillante, borde dorado, número blanco */
+.card-level2 {
+  background: linear-gradient(145deg, #6d28d9 0%, #5b21b6 40%, #4c1d95 100%) !important;
+  border: 2px solid #fbbf24 !important;
+  box-shadow:
+    0 0 20px rgba(168, 85, 247, 0.6),
+    inset 0 0 15px rgba(255, 255, 255, 0.08),
+    0 4px 8px rgba(0, 0, 0, 0.3) !important;
+  color: #fff !important;
+  border-radius: 10px !important;
+}
+
+.card-level2-current {
+  background: linear-gradient(145deg, #7c3aed 0%, #6d28d9 50%, #5b21b6 100%) !important;
+  border-color: #fcd34d !important;
+  box-shadow:
+    0 0 28px rgba(168, 85, 247, 0.8),
+    inset 0 0 20px rgba(255, 255, 255, 0.12),
+    0 6px 12px rgba(0, 0, 0, 0.35) !important;
+}
+
+.card-level2-sorted {
+  background: linear-gradient(145deg, #5b21b6 0%, #4c1d95 60%, #3b0764 100%) !important;
+  border: 2px solid #fbbf24 !important;
+  box-shadow:
+    0 0 18px rgba(168, 85, 247, 0.5),
+    inset 0 0 12px rgba(255, 255, 255, 0.06) !important;
+}
+
+.cards-level-table {
+  background: linear-gradient(180deg, rgba(30, 27, 75, 0.95) 0%, rgba(15, 10, 30, 0.98) 100%);
+  border: 2px solid #b45309;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 0 40px rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(168, 85, 247, 0.2);
+}
+
+.cards-level-instruction {
+  background: linear-gradient(180deg, #5b21b6 0%, #4c1d95 100%);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  border-radius: 10px;
+  padding: 1rem 1.5rem;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ----------------------------- */
+/* Nivel 3: El cazador de tesoros */
+/* ----------------------------- */
+
+.treasure-level-bg {
+  position: relative;
+  min-height: 100vh;
+  background: radial-gradient(ellipse 120% 80% at 50% 0%, rgba(251, 191, 36, 0.25) 0%, transparent 45%),
+              radial-gradient(ellipse 100% 60% at 50% 30%, rgba(180, 83, 9, 0.15) 0%, transparent 50%),
+              linear-gradient(180deg, #1c1917 0%, #292524 25%, #1f2937 55%, #111827 100%);
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+.treasure-level-bg::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200%;
+  height: 300px;
+  background: linear-gradient(180deg, rgba(251, 191, 36, 0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+@keyframes treasureSparkle {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-15px) scale(1.1);
+    opacity: 1;
+  }
+}
+
+.treasure-level-gem {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: treasureSparkle 6s ease-in-out infinite;
+}
+
+.treasure-level-gem--gold {
+  background: radial-gradient(circle at 30% 30%, #fef3c7, #f59e0b 50%, #b45309);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.6);
+}
+
+.treasure-level-gem--blue {
+  background: radial-gradient(circle at 30% 30%, #93c5fd, #3b82f6 50%, #1d4ed8);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+}
+
+.treasure-level-gem--green {
+  background: radial-gradient(circle at 30% 30%, #86efac, #22c55e 50%, #15803d);
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.5);
+}
+
+.treasure-level-gem--purple {
+  background: radial-gradient(circle at 30% 30%, #c4b5fd, #8b5cf6 50%, #5b21b6);
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+}
+
+.treasure-level-banner {
+  display: inline-block;
+  padding: 0.6rem 2rem;
+  background: linear-gradient(180deg, #fef3c7 0%, #fde68a 25%, #fcd34d 50%, #f59e0b 75%, #d97706 100%);
+  border: 2px solid #b45309;
+  border-radius: 4px;
+  box-shadow:
+    0 4px 0 #92400e,
+    inset 0 1px 0 rgba(255,255,255,0.6);
+  color: #1c1917;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+}
+
+/* Tesoros: monedas/gemas con brillo */
+.treasure-gem {
+  border: 2px solid #d97706 !important;
+  box-shadow:
+    0 0 16px rgba(251, 191, 36, 0.5),
+    inset 0 -2px 4px rgba(0,0,0,0.2),
+    inset 0 2px 4px rgba(255,255,255,0.15) !important;
+  border-radius: 10px !important;
+  color: #1c1917 !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.4) !important;
+}
+
+.treasure-gem-unsorted {
+  background: linear-gradient(145deg, #fcd34d 0%, #f59e0b 40%, #d97706 100%) !important;
+}
+
+.treasure-gem-selected {
+  background: linear-gradient(145deg, #fef3c7 0%, #fde68a 40%, #fbbf24 100%) !important;
+  border-color: #f59e0b !important;
+  box-shadow:
+    0 0 24px rgba(251, 191, 36, 0.8),
+    inset 0 -2px 4px rgba(0,0,0,0.15),
+    inset 0 2px 6px rgba(255,255,255,0.3) !important;
+}
+
+.treasure-gem-target {
+  background: linear-gradient(145deg, #a78bfa 0%, #8b5cf6 50%, #6d28d9 100%) !important;
+  border-color: #7c3aed !important;
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3) !important;
+  box-shadow:
+    0 0 20px rgba(139, 92, 246, 0.5),
+    inset 0 0 12px rgba(255,255,255,0.1) !important;
+}
+
+.treasure-gem-sorted {
+  background: linear-gradient(145deg, #86efac 0%, #22c55e 40%, #15803d 100%) !important;
+  border-color: #16a34a !important;
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3) !important;
+  box-shadow:
+    0 0 14px rgba(34, 197, 94, 0.5),
+    inset 0 0 10px rgba(255,255,255,0.1) !important;
+}
+
+.treasure-level-chest {
+  background: linear-gradient(180deg, rgba(120, 53, 15, 0.9) 0%, rgba(68, 36, 10, 0.95) 100%);
+  border: 2px solid #b45309;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 0 30px rgba(0, 0, 0, 0.5),
+    0 0 25px rgba(251, 191, 36, 0.15);
+}
+
+.treasure-level-instruction {
+  background: linear-gradient(180deg, #78350f 0%, #451a03 100%);
+  border: 2px solid #b45309;
+  border-radius: 10px;
+  padding: 1rem 1.5rem;
+  color: rgba(254, 243, 199, 0.95);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ----------------------------- */
+/* Nivel 4: El guerrero dividiendo */
+/* ----------------------------- */
+
+.battle-level-bg {
+  position: relative;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 25%, #334155 50%, #1e293b 75%, #0f172a 100%);
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+.battle-level-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 40% at 50% 10%, rgba(56, 189, 248, 0.15) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+@keyframes battleLightning {
+  0%, 90%, 100% {
+    opacity: 0;
+  }
+  92%, 96% {
+    opacity: 0.6;
+  }
+  94% {
+    opacity: 1;
+  }
+}
+
+.battle-level-flash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(147, 197, 253, 0.2) 0%, transparent 40%);
+  pointer-events: none;
+  animation: battleLightning 4s ease-in-out infinite;
+}
+
+.battle-level-banner {
+  display: inline-block;
+  padding: 0.6rem 2rem;
+  background: linear-gradient(180deg, #fef3c7 0%, #fde68a 30%, #f59e0b 70%, #d97706 100%);
+  border: 2px solid #b45309;
+  border-radius: 4px;
+  box-shadow:
+    0 4px 0 #92400e,
+    inset 0 1px 0 rgba(255,255,255,0.5);
+  color: #1c1917;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.4);
+}
+
+/* Pivote: brillo eléctrico azul (vara del guerrero) */
+.battle-warrior-pivot {
+  background: linear-gradient(145deg, #38bdf8 0%, #0ea5e9 40%, #0284c7 100%) !important;
+  border: 2px solid #7dd3fc !important;
+  box-shadow:
+    0 0 30px rgba(56, 189, 248, 0.8),
+    0 0 60px rgba(14, 165, 233, 0.5),
+    inset 0 0 20px rgba(255,255,255,0.2) !important;
+  color: #fff !important;
+}
+
+/* Zona izquierda: ejército oscuro */
+.battle-left-zone {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%) !important;
+  border: 2px solid #475569 !important;
+  box-shadow:
+    inset 0 0 30px rgba(0,0,0,0.4),
+    0 0 20px rgba(71, 85, 105, 0.2) !important;
+}
+
+.battle-warrior-left {
+  background: linear-gradient(145deg, #475569 0%, #334155 50%, #1e293b 100%) !important;
+  border: 2px solid #64748b !important;
+  box-shadow:
+    0 0 12px rgba(71, 85, 105, 0.5),
+    inset 0 0 8px rgba(255,255,255,0.05) !important;
+  color: #e2e8f0 !important;
+}
+
+/* Zona derecha: ejército dorado */
+.battle-right-zone {
+  background: linear-gradient(180deg, rgba(120, 53, 15, 0.6) 0%, rgba(68, 36, 10, 0.8) 100%) !important;
+  border: 2px solid #b45309 !important;
+  box-shadow:
+    inset 0 0 25px rgba(0,0,0,0.3),
+    0 0 25px rgba(251, 191, 36, 0.15) !important;
+}
+
+.battle-warrior-right {
+  background: linear-gradient(145deg, #fcd34d 0%, #f59e0b 50%, #b45309 100%) !important;
+  border: 2px solid #fbbf24 !important;
+  box-shadow:
+    0 0 14px rgba(251, 191, 36, 0.5),
+    inset 0 0 10px rgba(255,255,255,0.15) !important;
+  color: #1c1917 !important;
+  font-weight: 800 !important;
+}
+
+/* Línea divisoria (centro) - energía eléctrica */
+.battle-divider-center {
+  position: relative;
+  background: linear-gradient(180deg, transparent 0%, rgba(56, 189, 248, 0.15) 50%, transparent 100%);
+  box-shadow:
+    0 0 30px rgba(56, 189, 248, 0.3),
+    inset 0 0 20px rgba(56, 189, 248, 0.1);
+}
+
+/* Zona ordenada - victoria */
+.battle-sorted-zone {
+  background: linear-gradient(180deg, rgba(34, 197, 94, 0.2) 0%, rgba(22, 163, 74, 0.25) 100%) !important;
+  border: 2px solid #22c55e !important;
+  box-shadow:
+    inset 0 0 20px rgba(34, 197, 94, 0.1),
+    0 0 20px rgba(34, 197, 94, 0.2) !important;
+}
+
+.battle-warrior-sorted {
+  background: linear-gradient(145deg, #4ade80 0%, #22c55e 50%, #16a34a 100%) !important;
+  border: 2px solid #86efac !important;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.5) !important;
+  color: #fff !important;
+}
+
+/* Pivote selección */
+.battle-pivot-option {
+  background: linear-gradient(145deg, #3b82f6 0%, #2563eb 50%, #1d4ed8 100%) !important;
+  border: 2px solid #60a5fa !important;
+  box-shadow:
+    0 0 20px rgba(59, 130, 246, 0.5),
+    inset 0 0 10px rgba(255,255,255,0.1) !important;
+  color: #fff !important;
+}
+
+.battle-level-instruction {
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  border: 2px solid #475569;
+  border-radius: 10px;
+  padding: 1rem 1.5rem;
+  color: rgba(226, 232, 240, 0.95);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ----------------------------- */
+/* Nivel 5: El constructor de torres (Merge Sort) */
+/* ----------------------------- */
+
+.tower-level-bg {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 100% 50% at 50% -20%, rgba(34, 211, 238, 0.25) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(251, 191, 36, 0.15) 0%, transparent 45%),
+    linear-gradient(180deg, #0f172a 0%, #1e293b 20%, #0f172a 50%, #0c1222 100%);
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+.tower-level-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 60px,
+      rgba(34, 211, 238, 0.03) 60px,
+      rgba(34, 211, 238, 0.03) 62px
+    );
+  pointer-events: none;
+}
+
+@keyframes towerGlow {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.tower-level-decor {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(34, 211, 238, 0.8);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.6);
+  animation: towerGlow 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.tower-level-banner {
+  display: inline-block;
+  padding: 0.6rem 2rem;
+  background: linear-gradient(180deg, #fef3c7 0%, #fde68a 25%, #fcd34d 50%, #f59e0b 75%, #d97706 100%);
+  border: 2px solid #b45309;
+  border-radius: 4px;
+  box-shadow:
+    0 4px 0 #92400e,
+    inset 0 1px 0 rgba(255,255,255,0.6);
+  color: #1c1917;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+}
+
+/* Bloques esmeralda (como en la imagen) */
+.tower-block {
+  background: linear-gradient(145deg, #34d399 0%, #10b981 40%, #059669 100%) !important;
+  border: 2px solid #6ee7b7 !important;
+  box-shadow:
+    0 0 20px rgba(16, 185, 129, 0.6),
+    inset 0 0 15px rgba(255,255,255,0.15),
+    0 4px 8px rgba(0,0,0,0.2) !important;
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3) !important;
+}
+
+.tower-block-selected {
+  background: linear-gradient(145deg, #5eead4 0%, #2dd4bf 40%, #14b8a6 100%) !important;
+  border: 2px solid #99f6e4 !important;
+  box-shadow:
+    0 0 35px rgba(45, 212, 191, 0.9),
+    0 0 60px rgba(34, 211, 238, 0.5),
+    inset 0 0 20px rgba(255,255,255,0.25) !important;
+  color: #fff !important;
+}
+
+/* Plataforma cian (zona de fusión) */
+.tower-platform {
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.2) 0%, rgba(6, 182, 212, 0.25) 50%, rgba(34, 211, 238, 0.15) 100%) !important;
+  border: 2px solid #22d3ee !important;
+  box-shadow:
+    inset 0 0 30px rgba(34, 211, 238, 0.2),
+    0 0 30px rgba(34, 211, 238, 0.3) !important;
+}
+
+/* Bloque izquierdo en merge (cyan suave) */
+.tower-block-left {
+  background: linear-gradient(145deg, #22d3ee 0%, #06b6d4 50%, #0891b2 100%) !important;
+  border: 2px solid #67e8f9 !important;
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.5) !important;
+  color: #fff !important;
+}
+
+/* Bloque derecho en merge (cyan alternativo) */
+.tower-block-right {
+  background: linear-gradient(145deg, #2dd4bf 0%, #14b8a6 50%, #0d9488 100%) !important;
+  border: 2px solid #5eead4 !important;
+  box-shadow: 0 0 16px rgba(45, 212, 191, 0.5) !important;
+  color: #fff !important;
+}
+
+/* Bloques disponibles para colocar */
+.tower-block-available {
+  background: linear-gradient(145deg, #34d399 0%, #10b981 50%, #059669 100%) !important;
+  border: 2px solid #6ee7b7 !important;
+  box-shadow:
+    0 0 20px rgba(16, 185, 129, 0.5),
+    inset 0 0 10px rgba(255,255,255,0.1) !important;
+  color: #fff !important;
+}
+
+.tower-block-available:hover {
+  box-shadow:
+    0 0 30px rgba(45, 212, 191, 0.8),
+    inset 0 0 15px rgba(255,255,255,0.2) !important;
+}
+
+/* Panel principal */
+.tower-level-panel {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 41, 59, 0.95) 100%);
+  border: 2px solid rgba(34, 211, 238, 0.4);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 0 40px rgba(0,0,0,0.3),
+    0 0 40px rgba(34, 211, 238, 0.15);
+}
+
+.tower-level-instruction {
+  background: linear-gradient(180deg, rgba(6, 78, 59, 0.9) 0%, rgba(5, 46, 22, 0.95) 100%);
+  border: 2px solid rgba(34, 211, 238, 0.5);
+  border-radius: 10px;
+  padding: 1rem 1.5rem;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ----------------------------- */
+/* Nivel 6: Saltos en el espacio (Shell Sort) */
+/* ----------------------------- */
+
+.space-level-bg {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% 0%, rgba(192, 132, 252, 0.35) 0%, transparent 45%),
+    radial-gradient(ellipse 100% 60% at 50% 50%, rgba(236, 72, 153, 0.2) 0%, transparent 50%),
+    linear-gradient(180deg, #0f0a1e 0%, #1e1b4b 25%, #312e81 50%, #1e1b4b 75%, #0f0a1e 100%);
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+.space-level-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(34, 211, 238, 0.15) 0%, transparent 30%),
+    radial-gradient(circle at 80% 70%, rgba(236, 72, 153, 0.1) 0%, transparent 30%);
+  pointer-events: none;
+}
+
+@keyframes spaceFloat {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-8px) translateX(4px);
+    opacity: 1;
+  }
+}
+
+.space-level-star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+  animation: spaceFloat 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.space-level-banner {
+  display: inline-block;
+  padding: 0.6rem 2rem;
+  background: linear-gradient(180deg, #fef3c7 0%, #fde68a 25%, #fcd34d 50%, #f59e0b 75%, #d97706 100%);
+  border: 2px solid #b45309;
+  border-radius: 4px;
+  box-shadow:
+    0 4px 0 #92400e,
+    inset 0 1px 0 rgba(255,255,255,0.6);
+  color: #1c1917;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+}
+
+/* Tarjetas/fragmentos de datos (vacíos del espacio) */
+.space-card {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.9) 100%) !important;
+  border: 2px solid rgba(148, 163, 184, 0.4) !important;
+  box-shadow:
+    0 0 20px rgba(99, 102, 241, 0.3),
+    inset 0 0 15px rgba(0,0,0,0.5) !important;
+  color: #e2e8f0 !important;
+}
+
+/* Tarjeta hueco (elemento que salta) - brillo cian */
+.space-card-hole {
+  background: linear-gradient(145deg, #22d3ee 0%, #06b6d4 40%, #0891b2 100%) !important;
+  border: 2px solid #67e8f9 !important;
+  box-shadow:
+    0 0 35px rgba(34, 211, 238, 0.9),
+    0 0 60px rgba(6, 182, 212, 0.5),
+    inset 0 0 20px rgba(255,255,255,0.2) !important;
+  color: #fff !important;
+}
+
+/* Tarjeta comparador - brillo rosa/magenta */
+.space-card-compare {
+  background: linear-gradient(145deg, #ec4899 0%, #db2777 40%, #be185d 100%) !important;
+  border: 2px solid #f472b6 !important;
+  box-shadow:
+    0 0 30px rgba(236, 72, 153, 0.8),
+    0 0 50px rgba(219, 39, 119, 0.4),
+    inset 0 0 15px rgba(255,255,255,0.15) !important;
+  color: #fff !important;
+}
+
+/* Indicadores de gap (fases) */
+.space-gap-active {
+  background: linear-gradient(145deg, #a78bfa 0%, #8b5cf6 50%, #7c3aed 100%) !important;
+  border: 2px solid #c4b5fd !important;
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.6) !important;
+  color: #fff !important;
+}
+
+.space-gap-done {
+  background: linear-gradient(145deg, #34d399 0%, #10b981 50%, #059669 100%) !important;
+  border: 2px solid #6ee7b7 !important;
+  color: #fff !important;
+}
+
+.space-gap-pending {
+  background: rgba(71, 85, 105, 0.6) !important;
+  border: 2px solid rgba(148, 163, 184, 0.3) !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Botones de acción con tema espacial */
+.space-btn-shift {
+  background: linear-gradient(145deg, #3b82f6 0%, #2563eb 50%, #1d4ed8 100%) !important;
+  border: 2px solid #60a5fa !important;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.5) !important;
+  color: #fff !important;
+}
+
+.space-btn-shift:hover {
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.8) !important;
+}
+
+.space-btn-place {
+  background: linear-gradient(145deg, #22c55e 0%, #16a34a 50%, #15803d 100%) !important;
+  border: 2px solid #4ade80 !important;
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.5) !important;
+  color: #fff !important;
+}
+
+.space-btn-place:hover {
+  box-shadow: 0 0 30px rgba(34, 197, 94, 0.8) !important;
+}
+
+/* Panel principal */
+.space-level-panel {
+  background: linear-gradient(180deg, rgba(30, 27, 75, 0.92) 0%, rgba(49, 46, 129, 0.85) 100%);
+  border: 2px solid rgba(167, 139, 250, 0.4);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 0 40px rgba(0,0,0,0.4),
+    0 0 50px rgba(139, 92, 246, 0.2);
+}
+
+.space-level-instruction {
+  background: linear-gradient(180deg, #4c1d95 0%, #3b0764 100%);
+  border: 2px solid rgba(192, 132, 252, 0.5);
+  border-radius: 10px;
+  padding: 1rem 1.5rem;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ----------------------------- */
+/* Tutorial modales por nivel    */
+/* ----------------------------- */
+
+.tutorial-modal-bubble {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 58, 95, 0.9) 100%) !important;
+  border: 2px solid rgba(56, 189, 248, 0.5) !important;
+  box-shadow: 0 0 40px rgba(56, 189, 248, 0.2);
+}
+
+.tutorial-modal-cards {
+  background: linear-gradient(180deg, rgba(30, 27, 75, 0.95) 0%, rgba(76, 29, 149, 0.9) 100%) !important;
+  border: 2px solid rgba(251, 191, 36, 0.5) !important;
+  box-shadow: 0 0 40px rgba(168, 85, 247, 0.25);
+}
+
+.tutorial-modal-treasure {
+  background: linear-gradient(180deg, rgba(28, 25, 23, 0.95) 0%, rgba(68, 36, 10, 0.9) 100%) !important;
+  border: 2px solid rgba(251, 191, 36, 0.6) !important;
+  box-shadow: 0 0 40px rgba(245, 158, 11, 0.2);
+}
+
+.tutorial-modal-battle {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.9) 100%) !important;
+  border: 2px solid rgba(56, 189, 248, 0.5) !important;
+  box-shadow: 0 0 40px rgba(56, 189, 248, 0.2);
+}
+
+.tutorial-modal-tower {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(6, 78, 59, 0.85) 100%) !important;
+  border: 2px solid rgba(34, 211, 238, 0.5) !important;
+  box-shadow: 0 0 40px rgba(34, 211, 238, 0.2);
+}
+
+.tutorial-modal-space {
+  background: linear-gradient(180deg, rgba(49, 46, 129, 0.95) 0%, rgba(76, 29, 149, 0.9) 100%) !important;
+  border: 2px solid rgba(192, 132, 252, 0.5) !important;
+  box-shadow: 0 0 50px rgba(236, 72, 153, 0.15);
+}
+
+/* ----------------------------- */
+/* Pantallas de app (registro, docentes, resultados, etc.) */
+/* ----------------------------- */
+
+.app-screen-bg {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 100% 60% at 50% 0%, rgba(99, 102, 241, 0.35) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 50% at 50% 100%, rgba(139, 92, 246, 0.25) 0%, transparent 50%),
+    radial-gradient(circle at 20% 50%, rgba(167, 139, 250, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 80% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
+    linear-gradient(180deg, #1e1b4b 0%, #312e81 30%, #1e1b4b 70%, #0f0a1e 100%);
+  background-attachment: fixed;
+}
+
+.app-panel {
+  background: linear-gradient(180deg, rgba(30, 27, 75, 0.95) 0%, rgba(49, 46, 129, 0.9) 100%);
+  border: 2px solid rgba(167, 139, 250, 0.4);
+  border-radius: 1rem;
+  box-shadow:
+    inset 0 0 40px rgba(0, 0, 0, 0.3),
+    0 0 40px rgba(139, 92, 246, 0.2),
+    0 4px 6px -1px rgba(0, 0, 0, 0.2);
+  transition: box-shadow 0.3s, border-color 0.3s;
+}
+
+.app-panel:hover {
+  border-color: rgba(167, 139, 250, 0.5);
+  box-shadow:
+    inset 0 0 40px rgba(0, 0, 0, 0.3),
+    0 0 50px rgba(139, 92, 246, 0.25),
+    0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+.app-banner {
+  display: inline-block;
+  padding: 0.5rem 1.5rem;
+  background: linear-gradient(180deg, #fef3c7 0%, #fde68a 25%, #fcd34d 50%, #f59e0b 75%, #d97706 100%);
+  border: 2px solid #b45309;
+  border-radius: 8px;
+  box-shadow:
+    0 4px 0 #92400e,
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 0 20px rgba(251, 191, 36, 0.2);
+  color: #1c1917;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.app-banner:hover {
+  box-shadow:
+    0 4px 0 #92400e,
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 0 30px rgba(251, 191, 36, 0.3);
+}
+
+.app-form-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: rgba(30, 27, 75, 0.8);
+  border: 2px solid rgba(167, 139, 250, 0.5);
+  color: #fff;
+  transition: all 0.2s;
+}
+
+.app-form-input:focus {
+  outline: none;
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.3), 0 0 20px rgba(167, 139, 250, 0.15);
+}
+
+.app-form-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.app-card {
+  background: linear-gradient(180deg, rgba(49, 46, 129, 0.6) 0%, rgba(30, 27, 75, 0.8) 100%);
+  border: 2px solid rgba(167, 139, 250, 0.3);
+  border-radius: 12px;
+  transition: all 0.3s;
+}
+
+.app-card:hover {
+  border-color: rgba(167, 139, 250, 0.6);
+  box-shadow: 0 0 25px rgba(139, 92, 246, 0.25);
+}
+
+.app-btn-primary {
+  background: linear-gradient(145deg, #6366f1 0%, #8b5cf6 50%, #7c3aed 100%);
+  border: 2px solid #a78bfa;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+  transition: all 0.3s;
+}
+
+.app-btn-primary:hover:not(:disabled) {
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.6);
+  transform: translateY(-1px);
+}
+
+.app-btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.app-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.app-btn-success {
+  background: linear-gradient(145deg, #22c55e 0%, #16a34a 100%);
+  border: 2px solid #4ade80;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.3);
+  transition: all 0.3s;
+}
+
+.app-btn-success:hover {
+  box-shadow: 0 0 25px rgba(34, 197, 94, 0.5);
+}
+
