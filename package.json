@@ -1,7 +1,20 @@
 {
   "name": "sorting-quest",
   "version": "1.0.0",
+  "description": "Juego web educativo de algoritmos de ordenamiento (React, TypeScript, Vite, Firebase).",
   "type": "module",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jchantre-jpg/Sorting-Quest-.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jchantre-jpg/Sorting-Quest-/issues"
+  },
+  "homepage": "https://github.com/jchantre-jpg/Sorting-Quest-#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",

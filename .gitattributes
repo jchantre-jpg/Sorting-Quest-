@@ -1,0 +1,11 @@
+# Normalizar finales de línea en texto para que ZIP / clone se comporten igual en Windows y Unix
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.mp3 binary
+*.woff binary
+*.woff2 binary
